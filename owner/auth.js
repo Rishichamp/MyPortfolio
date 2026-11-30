@@ -30,6 +30,20 @@
 (function () {
   const WORKER_URL = window.OWNER_WORKER_URL || 'https://your-worker-subdomain.workers.dev';
   const SESSION_KEY = 'owner_session_v1';
+  // Set once the owner has signed in on this browser. It only decides
+  // whether the Edit button is shown (it still asks for the login);
+  // it grants nothing, so a visitor who sets it by hand gains nothing.
+  const DEVICE_KEY = 'owner_device_v1';
+  function isOwnerDevice() {
+    try { return localStorage.getItem(DEVICE_KEY) === '1'; } catch { return false; }
+  }
+  function rememberOwnerDevice() {
+    try { localStorage.setItem(DEVICE_KEY, '1'); } catch {}
+  }
+  function showEditEntry() {
+    const btn = document.getElementById('edit-toggle');
+    if (btn && isOwnerDevice()) btn.classList.add('owner-revealed');
+  }
   const FETCH_TIMEOUT_MS = 8000;
 
   function getSession() {
@@ -79,6 +93,7 @@
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'Sign-in failed.');
     setSession(data.token, data.exp);
+    rememberOwnerDevice();
     return true;
   }
 
@@ -202,6 +217,8 @@
     isAuthenticated().then((ok) => {
       if (ok) document.querySelectorAll('.hidden-until-auth').forEach((el) => el.classList.add('owner-revealed'));
     });
+    // On the owner's own browsers the Edit button stays as the way in.
+    showEditEntry();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', wireSharedControls);
@@ -214,6 +231,7 @@
   });
   document.addEventListener('owner:signedout', () => {
     document.querySelectorAll('.hidden-until-auth').forEach((el) => el.classList.remove('owner-revealed'));
+    showEditEntry();
   });
 
   window.OwnerAuth = { isAuthenticated, requireOwnerAuth, login, logout, getSession, fetchWithTimeout };
