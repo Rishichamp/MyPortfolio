@@ -733,3 +733,114 @@ body.no-motion .scan-glass, body.no-motion .scroll-cue-dot::after{ animation: no
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ============================================================
+   POLISH PASS (Dec 2026)
+   Same look, calmer and cleaner: less constant motion, clearer
+   small text, cards that fit their content, quieter background
+   words, a firmer nav and one press/hover feel everywhere.
+   Everything here can be removed as one block.
+   ============================================================ */
+:root{ --ease-premium: cubic-bezier(.22,1,.36,1); }
+
+/* 1. calmer motion: nothing loops forever except the hero's slow scan */
+.restore-btn{ animation: none; }
+.scan-glass{ opacity: .14; animation-duration: 14s; }
+.scroll-cue-dot::after{ animation-duration: 2.6s; }
+.rs-phases li.is-next.is-on .rs-state{ animation: none; }
+
+/* 2. small text: a little larger, brighter, less tracking */
+.nav-links a{ font-size: 12px; letter-spacing: .08em; color: rgba(243,235,223,.72); }
+.hero-tagline{ font-size: max(var(--mono), 12px); letter-spacing: .12em; color: rgba(243,235,223,.72); }
+.section-eyebrow, .eyebrow, .vs-eyebrow{ font-size: max(var(--mono), 12px); letter-spacing: .12em; }
+.hero-pitch{ color: rgba(243,235,223,.78); }
+.hero-note{ color: rgba(243,235,223,.7); }
+.scroll-cue{ font-size: 11.5px; letter-spacing: .12em; color: rgba(243,235,223,.7); }
+.stat .lbl{ font-size: 11.5px; letter-spacing: .06em; color: rgba(243,235,223,.62); }
+.btn{ font-size: 12.5px; letter-spacing: .08em; }
+.resume-btn{ font-size: 11.5px; letter-spacing: .08em; }
+.cf-tag{ letter-spacing: .08em; }
+.entry-card::before{ font-size: 11px; letter-spacing: .12em; margin-bottom: 20px; }
+.entry-meta{ font-size: 12px; letter-spacing: .03em; }
+.entry-link-badge{ font-size: 11px; }
+.entry-tag{ font-size: 11.5px; padding: 4px 10px; }
+.rs-compare figcaption, .rs-foot, .site-footer{ font-size: 11.5px; }
+.rs-phases li{ color: rgba(243,235,223,.42); }
+
+/* 3. cards: fit their content, soft lift, no dashed inner frame */
+.card-grid{ gap: clamp(16px, calc(24 * var(--u)), 24px); }
+.entry-card{
+  min-height: 0;
+  transition: border-color .3s var(--ease-premium), transform .5s var(--ease-premium), box-shadow .5s var(--ease-premium);
+}
+@media (min-width: 768px){ .entry-card{ padding: 28px 28px 24px; } }
+.entry-card::after{ display: none; }
+.entry-card:hover{ transform: translateY(-3px); box-shadow: 0 22px 40px -28px rgba(0,0,0,.55); }
+.entry-card:active{ transform: translateY(-1px); }
+.entry-title{ text-wrap: balance; }
+.entry-desc{ font-size: clamp(14px, calc(17 * var(--u)), 15px); line-height: 1.65; text-wrap: pretty; }
+.entry-tags{ margin-top: 16px; padding-top: 16px; }
+.skill-pill:hover{ transform: translateY(-2px); }
+.timeline-item{ transition: padding .45s var(--ease-premium); }
+
+/* 4. background words read as texture, not text */
+.ghost-word{ opacity: .45; }
+
+/* 5. firmer nav once you scroll */
+#site-nav.is-solid{
+  background: rgba(15,12,9,.84);
+  backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 1px 0 rgba(243,235,223,.08);
+}
+
+/* 6. one spacing rhythm for section heads */
+.section-title{ margin-top: 16px; text-wrap: balance; }
+.section-desc{ margin-top: 24px; text-wrap: pretty; }
+.dyn-section-head{ margin-bottom: clamp(32px, calc(64 * var(--u)), 64px); }
+
+/* 7. one hover and press feel for every button */
+.btn, .resume-btn, .contact-link, .vs-pill, .decode-btn, .restore-btn, .banner-btn{
+  transition-timing-function: var(--ease-premium);
+}
+.btn, .contact-link, .vs-pill, .decode-btn{ transition-property: background, color, box-shadow, border-color, transform; transition-duration: .3s; }
+.btn:active, .resume-btn:active, .contact-link:active, .vs-pill:active, .decode-btn:active, .restore-btn:active{ transform: scale(.98); }
+.contact-link:focus-visible, .vs-pill:focus-visible, .btn:focus-visible, .entry-card:focus-visible{ outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* 8. long section titles (e.g. "B TECH PROJECT/RESEARCH") wrap on phones instead of running off screen */
+.dyn-section-head > div:first-child{ min-width: 0; max-width: 100%; }
+.section-title{ overflow-wrap: anywhere; }
+
+/* 9. thesis as four short sections (replaces the one tall pinned block) */
+.thesis-sec{
+  position: relative; overflow: hidden; background: var(--ink); color: var(--paper);
+  padding: clamp(80px, calc(140 * var(--u)), 140px) var(--pad-x);
+}
+#research-story, body.no-motion #research-story, body.editing #research-story{
+  height: auto; background: var(--ink-0);
+  padding-top: calc(var(--nav-h) + clamp(48px, calc(110 * var(--u)), 110px));
+}
+#research-story::before{
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 50% 70% at 0% 100%, rgba(224,57,28,.2), transparent 70%);
+}
+#thesis-demo, #thesis-results{ background: var(--ink); }
+#thesis-phases{ background: var(--ink-0); }
+.thesis-sec + .thesis-sec{ box-shadow: inset 0 1px 0 rgba(243,235,223,.06); }
+.thesis-sec .section-title{ font-size: var(--h3); max-width: none; }
+.thesis-sec .section-desc{ color: rgba(243,235,223,.66); }
+.rs-title{ position: relative; }
+.rs-lead{ font-size: clamp(17px, calc(28 * var(--u)), 26px); line-height: 1.45; max-width: 40ch; margin-top: 24px; position: relative; }
+.rs-compare{ margin: 48px 0 0; max-width: 1100px; }
+.rs-phases{ margin-top: 48px; max-width: 860px; }
+.rs-phases li{ padding: 18px 0; font-size: clamp(15px, calc(20 * var(--u)), 18px); }
+.rs-metrics{
+  margin-top: 48px; max-width: 1100px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px;
+}
+.rs-metrics-head, .rs-metric-ocr{ grid-column: 1 / -1; }
+.rs-metric{ padding: 20px 0; }
+.rs-foot{ margin-top: 32px; }
+@media (max-width: 767.98px){
+  .rs-metrics{ grid-template-columns: 1fr; }
+  .rs-compare{ margin-top: 32px; }
+}

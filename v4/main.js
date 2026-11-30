@@ -314,33 +314,32 @@ function initResearchStory(){
     }
   });
 
-  const phases = $$('#rs-phases li');
-  const thresholds = [.04, .12, .2, .28, .38, .8];
+  // the thesis is four short sections now; each part plays once as it scrolls in
+  $$('#rs-phases li').forEach(li => li.classList.add('is-on'));
   const metrics = $$('.rs-m-to').map(el => ({
     el, to: parseFloat(el.dataset.count), dec: +el.dataset.dec || 0, suffix: el.dataset.suffix || '',
     from: parseFloat(el.parentElement.querySelector('.rs-m-from').textContent),
   }));
   const barAfter = $('.rs-bar-after');
-
-  const render = (p) => {
-    phases.forEach((li, i) => li.classList.toggle('is-on', p >= thresholds[i]));
-    if(!compare.user) setCut(fit(p, .22, .6) * 100);
-    const t = fit(p, .46, .7);
+  const showMetrics = (t) => {
     metrics.forEach(m => { m.el.textContent = (m.from + (m.to - m.from) * t).toFixed(m.dec) + m.suffix; });
     barAfter.style.transform = `scaleX(${(4.6 + (24.6 - 4.6) * t) / 24.6})`;
   };
 
-  if(REDUCED){ render(1); setCut(50); return; }
-  render(0);
+  if(REDUCED){ showMetrics(1); setCut(50); return; }
+  showMetrics(0);
 
-  ST.matchMedia({
-    '(min-width: 768px)': () => {
-      ST.create({ trigger: section, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: (s) => render(s.progress) });
-    },
-    '(max-width: 767.98px)': () => {
-      ST.create({ trigger: section, start: 'top 70%', end: 'bottom 80%', scrub: true, onUpdate: (s) => render(s.progress) });
-    },
-  });
+  const sweep = { v: 0 };
+  ST.create({ trigger: '#thesis-demo', start: 'top 65%', once: true, onEnter: () => {
+    if(compare.user) return;
+    gsap.to(sweep, { v: 55, duration: 1.6, ease: 'power3.inOut', onUpdate: () => { if(!compare.user) setCut(sweep.v); } });
+  } });
+  const count = { t: 0 };
+  ST.create({ trigger: '#thesis-results', start: 'top 70%', once: true, onEnter: () => {
+    gsap.to(count, { t: 1, duration: 1.4, ease: 'power2.out', onUpdate: () => showMetrics(count.t) });
+  } });
+  gsap.from('#rs-phases li', { opacity: 0, y: 16, duration: .6, stagger: .07, ease: 'power3.out',
+    scrollTrigger: { trigger: '#thesis-phases', start: 'top 70%' } });
 
   const title = SplitText.create('#rs-title', { type: 'chars', mask: 'chars' });
   gsap.from(title.chars, { yPercent: 105, duration: .8, stagger: .03, ease: 'expo.out',
@@ -403,7 +402,7 @@ function buildViews(){
     researcher: {
       title: 'READ',
       text: 'Thesis: recovering handwriting hidden under same-colour pen scribbles. On a writer the model never saw, OCR reads <span>24.6%</span> of words instead of <span>4.6%</span>. Phases 1–5 done, Phase 6 next.',
-      actions: [['The research story', '#research-story'], ['Literature survey', '#research'], ...(research ? [['Thesis details', '#' + research.id]] : [])],
+      actions: [['The research story', '#research-story'], ['Results', '#thesis-results'], ...(research ? [['Thesis details', '#' + research.id]] : [])],
     },
     engineer: {
       title: 'BUILD',
@@ -505,7 +504,7 @@ function cleanup(x){
 /* NAV — script.js lists every section (13+ long titles); show a short curated set instead */
 const NAV_ITEMS = [
   ['about', 'About'], ['research-story', 'Thesis'], ['projects', 'Projects'],
-  ['education', 'Education'], ['research', 'Papers'], ['contact', 'Contact'],
+  ['education', 'Education'], ['certifications', 'Certifications'], ['contact', 'Contact'],
 ];
 function curateNav(){
   const nav = $('#nav-links');

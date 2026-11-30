@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="v4/style.css?v=20261109" />
+<link rel="stylesheet" href="v4/style.css?v=20261201" />
 <link rel="stylesheet" href="owner/owner.css?v=20260724" />
 </head>
 <body class="is-loading">
@@ -144,49 +144,58 @@
     </div>
   </section>
 
-  <!-- 03 RESEARCH STORY — long pinned section, the centrepiece -->
-  <section id="research-story" class="tone-ink" aria-labelledby="rs-title">
-    <div class="rs-pin">
-      <div class="rs-head">
-        <p class="section-eyebrow"><span class="section-num">03</span> M.Tech thesis</p>
-        <h2 class="rs-title" id="rs-title">Recovered<sup>*</sup></h2>
-        <p class="rs-tag">UNET++ · RESNET-34</p>
-        <p class="rs-lead">A word is scribbled over with a pen of the <em>same colour</em>. My model brings the word back, so OCR can read it for a forensic report.</p>
+  <!-- 03 THESIS — four short sections: the problem, a live demo, how it was built, results -->
+  <section id="research-story" class="thesis-sec thesis-intro tone-ink" aria-labelledby="rs-title">
+    <p class="section-eyebrow"><span class="section-num">03</span> M.Tech thesis · 1 / 4 · The problem</p>
+    <h2 class="rs-title" id="rs-title">Recovered<sup>*</sup></h2>
+    <p class="rs-tag">UNET++ · RESNET-34</p>
+    <p class="rs-lead">A word is scribbled over with a pen of the <em>same colour</em>. My model brings the word back, so OCR can read it for a forensic report.</p>
+  </section>
+
+  <section id="thesis-demo" class="thesis-sec tone-ink" aria-labelledby="td-title">
+    <p class="section-eyebrow">M.Tech thesis · 2 / 4</p>
+    <h3 class="section-title" id="td-title">See it work.</h3>
+    <p class="section-desc">Drag the handle across the word: scribbled on one side, restored on the other.</p>
+    <figure class="rs-compare" id="rs-compare">
+      <div class="rs-compare-frame">
+        <canvas class="rs-after" aria-label="Restored word"></canvas>
+        <canvas class="rs-before" aria-label="Scribbled word"></canvas>
+        <div class="rs-handle" role="slider" tabindex="0" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <span class="rs-label rs-label-l">BEFORE</span>
+        <span class="rs-label rs-label-r">AFTER</span>
       </div>
+      <figcaption>Drawn live in your browser to show the task — not thesis data.</figcaption>
+    </figure>
+  </section>
 
-      <ol class="rs-phases" id="rs-phases">
-        <li data-phase="1"><span class="rs-num">01</span><span class="rs-name">Word list &amp; page layout</span><span class="rs-state">Done</span></li>
-        <li data-phase="2"><span class="rs-num">02</span><span class="rs-name">Write, scribble, scan · 96 pages</span><span class="rs-state">Done</span></li>
-        <li data-phase="3"><span class="rs-num">03</span><span class="rs-name">Register, crop, label · 1,920 pairs</span><span class="rs-state">Done</span></li>
-        <li data-phase="4"><span class="rs-num">04</span><span class="rs-name">Classical baseline · colour deconvolution</span><span class="rs-state">Done</span></li>
-        <li data-phase="5"><span class="rs-num">05</span><span class="rs-name">UNet++ restoration · trained on AWS</span><span class="rs-state">Done</span></li>
-        <li data-phase="6" class="is-next"><span class="rs-num">06</span><span class="rs-name">TrOCR fine-tuning + forensic report</span><span class="rs-state">In progress</span></li>
-      </ol>
+  <section id="thesis-phases" class="thesis-sec tone-ink" aria-labelledby="tp-title">
+    <p class="section-eyebrow">M.Tech thesis · 3 / 4</p>
+    <h3 class="section-title" id="tp-title">How I built it.</h3>
+    <p class="section-desc">Six phases, from an empty word list to a forensic report.</p>
+    <ol class="rs-phases" id="rs-phases">
+      <li data-phase="1"><span class="rs-num">01</span><span class="rs-name">Word list &amp; page layout</span><span class="rs-state">Done</span></li>
+      <li data-phase="2"><span class="rs-num">02</span><span class="rs-name">Write, scribble, scan · 96 pages</span><span class="rs-state">Done</span></li>
+      <li data-phase="3"><span class="rs-num">03</span><span class="rs-name">Register, crop, label · 1,920 pairs</span><span class="rs-state">Done</span></li>
+      <li data-phase="4"><span class="rs-num">04</span><span class="rs-name">Classical baseline · colour deconvolution</span><span class="rs-state">Done</span></li>
+      <li data-phase="5"><span class="rs-num">05</span><span class="rs-name">UNet++ restoration · trained on AWS</span><span class="rs-state">Done</span></li>
+      <li data-phase="6" class="is-next"><span class="rs-num">06</span><span class="rs-name">TrOCR fine-tuning + forensic report</span><span class="rs-state">In progress</span></li>
+    </ol>
+  </section>
 
-      <figure class="rs-compare" id="rs-compare">
-        <div class="rs-compare-frame">
-          <canvas class="rs-after" aria-label="Restored word"></canvas>
-          <canvas class="rs-before" aria-label="Scribbled word"></canvas>
-          <div class="rs-handle" role="slider" tabindex="0" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-          <span class="rs-label rs-label-l">BEFORE</span>
-          <span class="rs-label rs-label-r">AFTER</span>
-        </div>
-        <figcaption>Drawn live in your browser to show the task — not thesis data. Drag the handle.</figcaption>
-      </figure>
-
-      <div class="rs-metrics">
-        <p class="rs-metrics-head">240 words · a writer the model never saw</p>
-        <div class="rs-metric"><span class="rs-m-name">SSIM</span><span class="rs-m-from">0.899</span><span class="rs-m-arrow">→</span><span class="rs-m-to" data-count="0.963" data-dec="3">0.963</span></div>
-        <div class="rs-metric"><span class="rs-m-name">Ink F1</span><span class="rs-m-from">0.813</span><span class="rs-m-arrow">→</span><span class="rs-m-to" data-count="0.973" data-dec="3">0.973</span></div>
-        <div class="rs-metric"><span class="rs-m-name">Scribble left</span><span class="rs-m-from">100%</span><span class="rs-m-arrow">→</span><span class="rs-m-to" data-count="2.4" data-dec="1" data-suffix="%">2.4%</span></div>
-        <div class="rs-metric rs-metric-ocr">
-          <span class="rs-m-name">TrOCR words read</span><span class="rs-m-from">4.6%</span><span class="rs-m-arrow">→</span><span class="rs-m-to" data-count="24.6" data-dec="1" data-suffix="%">24.6%</span>
-          <div class="rs-bar" aria-hidden="true"><i class="rs-bar-before" style="--w:14.9%"></i><i class="rs-bar-after" style="--w:79.9%"></i><b class="rs-ceiling"><span>clean-word ceiling 30.8%</span></b></div>
-        </div>
+  <section id="thesis-results" class="thesis-sec tone-ink" aria-labelledby="tr-title">
+    <p class="section-eyebrow">M.Tech thesis · 4 / 4</p>
+    <h3 class="section-title" id="tr-title">Results.</h3>
+    <div class="rs-metrics">
+      <p class="rs-metrics-head">240 words · a writer the model never saw</p>
+      <div class="rs-metric"><span class="rs-m-name">SSIM</span><span class="rs-m-from">0.899</span><span class="rs-m-arrow">→</span><span class="rs-m-to" data-count="0.963" data-dec="3">0.963</span></div>
+      <div class="rs-metric"><span class="rs-m-name">Ink F1</span><span class="rs-m-from">0.813</span><span class="rs-m-arrow">→</span><span class="rs-m-to" data-count="0.973" data-dec="3">0.973</span></div>
+      <div class="rs-metric"><span class="rs-m-name">Scribble left</span><span class="rs-m-from">100%</span><span class="rs-m-arrow">→</span><span class="rs-m-to" data-count="2.4" data-dec="1" data-suffix="%">2.4%</span></div>
+      <div class="rs-metric rs-metric-ocr">
+        <span class="rs-m-name">TrOCR words read</span><span class="rs-m-from">4.6%</span><span class="rs-m-arrow">→</span><span class="rs-m-to" data-count="24.6" data-dec="1" data-suffix="%">24.6%</span>
+        <div class="rs-bar" aria-hidden="true"><i class="rs-bar-before" style="--w:14.9%"></i><i class="rs-bar-after" style="--w:79.9%"></i><b class="rs-ceiling"><span>clean-word ceiling 30.8%</span></b></div>
       </div>
-
-      <p class="rs-foot">* Phases 1–5 complete; Phase 6 in progress. Scores from the held-out writer, measured once. Details in <a href="#current-research-1783233839726">Current Research</a>.</p>
     </div>
+    <p class="rs-foot">* Phases 1–5 complete; Phase 6 in progress. Scores from the held-out writer, measured once. Details in <a href="#current-research-1783233839726">Current Research</a>.</p>
   </section>
 
   <!-- 04 SKILLS — tags decode from scrambled characters -->
@@ -322,6 +331,6 @@
 <script src="data.js?v=20261107"></script>
 <script src="script.js?v=20261130b"></script>
 <script src="owner/auth.js?v=20261130" defer></script>
-<script type="module" src="v4/main.js?v=20261109c"></script>
+<script type="module" src="v4/main.js?v=20261201"></script>
 </body>
 </html>
